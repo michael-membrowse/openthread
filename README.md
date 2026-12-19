@@ -1,4 +1,4 @@
-[![OpenThread][ot-logo]][ot-repo] [![Ask DeepWiki][deep-wiki-svg]][deep-wiki]
+[![OpenThread][ot-logo]][ot-repo] [![Ask DeepWiki][deep-wiki-svg]][deep-wiki] [![MemBrowse](https://membrowse.com/badge.svg)](https://membrowse.com/public/openthread/openthread)
 
 ---
 
