@@ -1,55 +1,5 @@
 [
   {
-    "target_name": "simulation-ot-cli-ftd",
-    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y build-essential ninja-build libreadline-dev libncurses-dev",
-    "build_cmd": "OT_CMAKE_BUILD_DIR=build/simulation-ot-cli-ftd OT_CMAKE_NINJA_TARGET=ot-cli-ftd script/cmake-build simulation -DOT_COVERAGE=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DOT_THREAD_VERSION=1.4",
-    "elf": "build/simulation-ot-cli-ftd/examples/apps/cli/ot-cli-ftd",
-    "ld": "",
-    "map_file": "build/simulation-ot-cli-ftd/ot-cli-ftd.map",
-    "linker_vars": "",
-    "skip_sections": ""
-  },
-  {
-    "target_name": "simulation-ot-cli-mtd",
-    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y build-essential ninja-build libreadline-dev libncurses-dev",
-    "build_cmd": "OT_CMAKE_BUILD_DIR=build/simulation-ot-cli-mtd OT_CMAKE_NINJA_TARGET=ot-cli-mtd script/cmake-build simulation -DOT_COVERAGE=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DOT_THREAD_VERSION=1.4",
-    "elf": "build/simulation-ot-cli-mtd/examples/apps/cli/ot-cli-mtd",
-    "ld": "",
-    "map_file": "build/simulation-ot-cli-mtd/ot-cli-mtd.map",
-    "linker_vars": "",
-    "skip_sections": ""
-  },
-  {
-    "target_name": "simulation-ot-ncp-ftd",
-    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y build-essential ninja-build libreadline-dev libncurses-dev",
-    "build_cmd": "OT_CMAKE_BUILD_DIR=build/simulation-ot-ncp-ftd OT_CMAKE_NINJA_TARGET=ot-ncp-ftd script/cmake-build simulation -DOT_COVERAGE=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DOT_THREAD_VERSION=1.4",
-    "elf": "build/simulation-ot-ncp-ftd/examples/apps/ncp/ot-ncp-ftd",
-    "ld": "",
-    "map_file": "build/simulation-ot-ncp-ftd/ot-ncp-ftd.map",
-    "linker_vars": "",
-    "skip_sections": ""
-  },
-  {
-    "target_name": "simulation-ot-rcp",
-    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y build-essential ninja-build libreadline-dev libncurses-dev",
-    "build_cmd": "OT_CMAKE_BUILD_DIR=build/simulation-ot-rcp OT_CMAKE_NINJA_TARGET=ot-rcp script/cmake-build simulation -DOT_COVERAGE=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DOT_THREAD_VERSION=1.4",
-    "elf": "build/simulation-ot-rcp/examples/apps/ncp/ot-rcp",
-    "ld": "",
-    "map_file": "build/simulation-ot-rcp/ot-rcp.map",
-    "linker_vars": "",
-    "skip_sections": ""
-  },
-  {
-    "target_name": "simulation-1.1-ot-cli-ftd",
-    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y build-essential ninja-build libreadline-dev libncurses-dev",
-    "build_cmd": "OT_CMAKE_BUILD_DIR=build/simulation-1.1-ot-cli-ftd OT_CMAKE_NINJA_TARGET=ot-cli-ftd script/cmake-build simulation -DOT_COVERAGE=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DOT_THREAD_VERSION=1.1",
-    "elf": "build/simulation-1.1-ot-cli-ftd/examples/apps/cli/ot-cli-ftd",
-    "ld": "",
-    "map_file": "build/simulation-1.1-ot-cli-ftd/ot-cli-ftd.map",
-    "linker_vars": "",
-    "skip_sections": ""
-  },
-  {
     "target_name": "posix-ot-cli",
     "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y build-essential ninja-build libreadline-dev libncurses-dev",
     "build_cmd": "OT_CMAKE_BUILD_DIR=build/posix-ot-cli OT_CMAKE_NINJA_TARGET=ot-cli script/cmake-build posix -DOT_COVERAGE=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DOT_FULL_LOGS=ON",
@@ -138,5 +88,55 @@
     "map_file": "membrowse-out/nrf52840-ot-cli-ftd-full/ot-cli-ftd.map",
     "linker_vars": "",
     "skip_sections": ".heap"
+  },
+  {
+    "target_name": "nrf52811-ot-ncp-mtd",
+    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y bzip2 ca-certificates curl ninja-build xz-utils && bash script/install-arm-toolchain.sh 7 \"$HOME/arm-gcc-7\" && echo \"$HOME/arm-gcc-7/bin\" >> \"$GITHUB_PATH\" && rm -rf \"$HOME/ot-nrf528xx\" && git clone --depth 1 https://github.com/openthread/ot-nrf528xx.git \"$HOME/ot-nrf528xx\"",
+    "build_cmd": "OUT=\"$PWD/membrowse-out/nrf52811-ot-ncp-mtd\" && rm -rf \"$OUT\" && mkdir -p \"$OUT\" && rm -rf \"$HOME/ot-nrf528xx/openthread\" && mkdir -p \"$HOME/ot-nrf528xx/openthread\" && git ls-files -z --recurse-submodules | tar c --null -T - | tar x -C \"$HOME/ot-nrf528xx/openthread\" && cd \"$HOME/ot-nrf528xx\" && rm -rf build-nrf52811-ot-ncp-mtd && CFLAGS=-g CXXFLAGS=-g OT_CMAKE_BUILD_DIR=build-nrf52811-ot-ncp-mtd script/build nrf52811 SPI_trans_NCP && cp build-nrf52811-ot-ncp-mtd/bin/ot-ncp-mtd build-nrf52811-ot-ncp-mtd/ot-ncp-mtd.map src/nrf52811/nrf52811.ld \"$OUT/\"",
+    "elf": "membrowse-out/nrf52811-ot-ncp-mtd/ot-ncp-mtd",
+    "ld": "membrowse-out/nrf52811-ot-ncp-mtd/nrf52811.ld",
+    "map_file": "membrowse-out/nrf52811-ot-ncp-mtd/ot-ncp-mtd.map",
+    "linker_vars": "",
+    "skip_sections": ".heap"
+  },
+  {
+    "target_name": "nrf52811-ot-cli-mtd",
+    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y bzip2 ca-certificates curl ninja-build xz-utils && bash script/install-arm-toolchain.sh 7 \"$HOME/arm-gcc-7\" && echo \"$HOME/arm-gcc-7/bin\" >> \"$GITHUB_PATH\" && rm -rf \"$HOME/ot-nrf528xx\" && git clone --depth 1 https://github.com/openthread/ot-nrf528xx.git \"$HOME/ot-nrf528xx\"",
+    "build_cmd": "OUT=\"$PWD/membrowse-out/nrf52811-ot-cli-mtd\" && rm -rf \"$OUT\" && mkdir -p \"$OUT\" && rm -rf \"$HOME/ot-nrf528xx/openthread\" && mkdir -p \"$HOME/ot-nrf528xx/openthread\" && git ls-files -z --recurse-submodules | tar c --null -T - | tar x -C \"$HOME/ot-nrf528xx/openthread\" && cd \"$HOME/ot-nrf528xx\" && rm -rf build-nrf52811-ot-cli-mtd && CFLAGS=-g CXXFLAGS=-g OT_CMAKE_BUILD_DIR=build-nrf52811-ot-cli-mtd script/build nrf52811 UART_trans && cp build-nrf52811-ot-cli-mtd/bin/ot-cli-mtd build-nrf52811-ot-cli-mtd/ot-cli-mtd.map src/nrf52811/nrf52811.ld \"$OUT/\"",
+    "elf": "membrowse-out/nrf52811-ot-cli-mtd/ot-cli-mtd",
+    "ld": "membrowse-out/nrf52811-ot-cli-mtd/nrf52811.ld",
+    "map_file": "membrowse-out/nrf52811-ot-cli-mtd/ot-cli-mtd.map",
+    "linker_vars": "",
+    "skip_sections": ".heap"
+  },
+  {
+    "target_name": "nrf52811-ot-rcp",
+    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y bzip2 ca-certificates curl ninja-build xz-utils && bash script/install-arm-toolchain.sh 7 \"$HOME/arm-gcc-7\" && echo \"$HOME/arm-gcc-7/bin\" >> \"$GITHUB_PATH\" && rm -rf \"$HOME/ot-nrf528xx\" && git clone --depth 1 https://github.com/openthread/ot-nrf528xx.git \"$HOME/ot-nrf528xx\"",
+    "build_cmd": "OUT=\"$PWD/membrowse-out/nrf52811-ot-rcp\" && rm -rf \"$OUT\" && mkdir -p \"$OUT\" && rm -rf \"$HOME/ot-nrf528xx/openthread\" && mkdir -p \"$HOME/ot-nrf528xx/openthread\" && git ls-files -z --recurse-submodules | tar c --null -T - | tar x -C \"$HOME/ot-nrf528xx/openthread\" && cd \"$HOME/ot-nrf528xx\" && rm -rf build-nrf52811-ot-rcp && CFLAGS=-g CXXFLAGS=-g OT_CMAKE_BUILD_DIR=build-nrf52811-ot-rcp script/build nrf52811 UART_trans && cp build-nrf52811-ot-rcp/bin/ot-rcp build-nrf52811-ot-rcp/ot-rcp.map src/nrf52811/nrf52811.ld \"$OUT/\"",
+    "elf": "membrowse-out/nrf52811-ot-rcp/ot-rcp",
+    "ld": "membrowse-out/nrf52811-ot-rcp/nrf52811.ld",
+    "map_file": "membrowse-out/nrf52811-ot-rcp/ot-rcp.map",
+    "linker_vars": "",
+    "skip_sections": ".heap"
+  },
+  {
+    "target_name": "cc2538-ot-ncp-ftd",
+    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y bzip2 ca-certificates curl ninja-build xz-utils && bash script/install-arm-toolchain.sh 7 \"$HOME/arm-gcc-7\" && echo \"$HOME/arm-gcc-7/bin\" >> \"$GITHUB_PATH\" && rm -rf \"$HOME/ot-cc2538\" && git clone --depth 1 https://github.com/openthread/ot-cc2538.git \"$HOME/ot-cc2538\"",
+    "build_cmd": "OUT=\"$PWD/membrowse-out/cc2538-ot-ncp-ftd\" && rm -rf \"$OUT\" && mkdir -p \"$OUT\" && rm -rf \"$HOME/ot-cc2538/openthread\" && mkdir -p \"$HOME/ot-cc2538/openthread\" && git ls-files -z --recurse-submodules | tar c --null -T - | tar x -C \"$HOME/ot-cc2538/openthread\" && cd \"$HOME/ot-cc2538\" && rm -rf build-cc2538-ot-ncp-ftd && CFLAGS=-g CXXFLAGS=-g OT_CMAKE_BUILD_DIR=build-cc2538-ot-ncp-ftd OT_CMAKE_NINJA_TARGET=ot-ncp-ftd script/build && cp build-cc2538-ot-ncp-ftd/bin/ot-ncp-ftd build-cc2538-ot-ncp-ftd/ot-ncp-ftd.map src/cc2538.ld \"$OUT/\"",
+    "elf": "membrowse-out/cc2538-ot-ncp-ftd/ot-ncp-ftd",
+    "ld": "membrowse-out/cc2538-ot-ncp-ftd/cc2538.ld",
+    "map_file": "membrowse-out/cc2538-ot-ncp-ftd/ot-ncp-ftd.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "cc2538-ot-cli-ftd",
+    "setup_cmd": "sudo apt-get update && sudo apt-get --no-install-recommends install -y bzip2 ca-certificates curl ninja-build xz-utils && bash script/install-arm-toolchain.sh 7 \"$HOME/arm-gcc-7\" && echo \"$HOME/arm-gcc-7/bin\" >> \"$GITHUB_PATH\" && rm -rf \"$HOME/ot-cc2538\" && git clone --depth 1 https://github.com/openthread/ot-cc2538.git \"$HOME/ot-cc2538\"",
+    "build_cmd": "OUT=\"$PWD/membrowse-out/cc2538-ot-cli-ftd\" && rm -rf \"$OUT\" && mkdir -p \"$OUT\" && rm -rf \"$HOME/ot-cc2538/openthread\" && mkdir -p \"$HOME/ot-cc2538/openthread\" && git ls-files -z --recurse-submodules | tar c --null -T - | tar x -C \"$HOME/ot-cc2538/openthread\" && cd \"$HOME/ot-cc2538\" && rm -rf build-cc2538-ot-cli-ftd && CFLAGS=-g CXXFLAGS=-g OT_CMAKE_BUILD_DIR=build-cc2538-ot-cli-ftd OT_CMAKE_NINJA_TARGET=ot-cli-ftd script/build && cp build-cc2538-ot-cli-ftd/bin/ot-cli-ftd build-cc2538-ot-cli-ftd/ot-cli-ftd.map src/cc2538.ld \"$OUT/\"",
+    "elf": "membrowse-out/cc2538-ot-cli-ftd/ot-cli-ftd",
+    "ld": "membrowse-out/cc2538-ot-cli-ftd/cc2538.ld",
+    "map_file": "membrowse-out/cc2538-ot-cli-ftd/ot-cli-ftd.map",
+    "linker_vars": "",
+    "skip_sections": ""
   }
 ]
